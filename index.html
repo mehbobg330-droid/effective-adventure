@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video</title>
+
+<style>
+html,body{
+    margin:0;
+    padding:0;
+    height:100%;
+    background:#000;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+}
+video{
+    width:100%;
+    height:100%;
+    object-fit:contain;
+    background:#000;
+}
+#agePopup{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,.85);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    z-index:9999;
+}
+.popup{
+    background:#111;
+    color:#fff;
+    padding:25px;
+    width:85%;
+    max-width:320px;
+    border-radius:12px;
+    text-align:center;
+}
+.popup h2{color:#ff4444;}
+.buttons{
+    display:flex;
+    gap:12px;
+    margin-top:20px;
+}
+.buttons button{
+    flex:1;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+}
+.yes{background:#28a745;color:#fff;}
+.no{background:#dc3545;color:#fff;}
+</style>
+</head>
+
+<body>
+
+<video id="video" autoplay muted playsinline controls></video>
+
+<div id="agePopup">
+    <div class="popup">
+        <h2>18+</h2>
+        <p>Your age is 18+</p>
+        <div class="buttons">
+            <button class="yes" onclick="accept()">Yes</button>
+            <button class="no" onclick="closePop()">No</button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* 🎥 VIDEO LIST */
+const videos = [
+"https://cdn.videy.co/vdfZmVc11.mp4",
+"https://cdn.videy.co/k14hhTYI1.mp4",
+"https://cdn.videy.co/8ooOT0SE1.mp4",
+"https://cdn.videy.co/16CAzSa31.mp4",
+"https://cdn.videy.co/30b1kR4U1.mp4"
+];
+
+const video = document.getElementById("video");
+const popup = document.getElementById("agePopup");
+
+/* 🎯 RANDOM VIDEO */
+video.src = videos[Math.floor(Math.random() * videos.length)];
+
+let popupShown = false;
+
+/* 🔥 REAL PLAYTIME CHECK */
+video.addEventListener("timeupdate", () => {
+    if (!popupShown && video.currentTime >= 3) {
+        popupShown = true;
+        popup.style.display = "flex";
+        history.pushState({}, "");
+    }
+});
+
+function accept(){
+    location.href="https://info.namsham.com/best-hospitals-in-singapore/?utm_source=MS&utm_medium=5911";
+}
+function closePop(){
+    popup.style.display="none";
+}
+popup.addEventListener("click", closePop);
+window.addEventListener("popstate", closePop);
+</script>
+
+</body>
+</html>
